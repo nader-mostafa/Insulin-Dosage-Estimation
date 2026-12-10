@@ -1,0 +1,32 @@
+{
+  "model": "SVR",
+  "notebook": "svr.ipynb",
+  "model_file": "models/svr.joblib",
+  "best_params": {
+    "regressor__C": 10,
+    "regressor__epsilon": 0.5
+  },
+  "cv_rmse": 3.1676013497883546,
+  "fit_seconds": 103.65,
+  "mse": 17.62512518192432,
+  "rmse": 4.198228814860419,
+  "r2": 0.24986062151512478,
+  "mae": 2.119687913214391,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
