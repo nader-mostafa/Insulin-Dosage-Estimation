@@ -1,0 +1,32 @@
+{
+  "model": "XGBoost",
+  "notebook": "xgboost.ipynb",
+  "model_file": "models/xgboost.joblib",
+  "best_params": {
+    "regressor__max_depth": 4,
+    "regressor__n_estimators": 300
+  },
+  "cv_rmse": 3.0462957784398674,
+  "fit_seconds": 8.61,
+  "mse": 17.76811388706679,
+  "rmse": 4.215224061312375,
+  "r2": 0.2437749082337275,
+  "mae": 2.2876555493005024,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
