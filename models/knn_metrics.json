@@ -1,0 +1,32 @@
+{
+  "model": "KNN",
+  "notebook": "knn.ipynb",
+  "model_file": "models/knn.joblib",
+  "best_params": {
+    "regressor__n_neighbors": 40,
+    "regressor__weights": "distance"
+  },
+  "cv_rmse": 3.109070559887223,
+  "fit_seconds": 4.73,
+  "mse": 18.42016121582916,
+  "rmse": 4.291871528346248,
+  "r2": 0.21602325410975243,
+  "mae": 2.290081868412852,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
