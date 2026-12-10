@@ -1,0 +1,27 @@
+# raw dataset archive (740 MB, does not belong in git)
+*.zip
+AZT1D 2025/
+
+# the published Visual Statistics folder is 861 MB of generated charts
+Visual Statistics/
+
+# notebooks
+.ipynb_checkpoints/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# model binaries and training checkpoints
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+models/*.bin
+models/*.safetensors
+models/checkpoint-*/
+
+# os
+.DS_Store
