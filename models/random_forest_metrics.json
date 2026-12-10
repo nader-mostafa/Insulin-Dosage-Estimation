@@ -1,0 +1,33 @@
+{
+  "model": "Random Forest",
+  "notebook": "random_forest.ipynb",
+  "model_file": "models/random_forest.joblib",
+  "best_params": {
+    "regressor__max_depth": 16,
+    "regressor__max_features": 1.0,
+    "regressor__min_samples_leaf": 4
+  },
+  "cv_rmse": 3.047543947971132,
+  "fit_seconds": 51.02,
+  "mse": 17.739089582623667,
+  "rmse": 4.211779859230972,
+  "r2": 0.2450102057689897,
+  "mae": 2.277075188209663,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
