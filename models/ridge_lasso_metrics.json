@@ -1,0 +1,31 @@
+{
+  "model": "Ridge and Lasso",
+  "notebook": "ridge_lasso.ipynb",
+  "model_file": "models/ridge_lasso.joblib",
+  "best_params": {
+    "regressor__alpha": 0.1
+  },
+  "cv_rmse": 3.2443023224163063,
+  "fit_seconds": 0.52,
+  "mse": 19.068216360742028,
+  "rmse": 4.36671688580128,
+  "r2": 0.1884415105129793,
+  "mae": 2.3757546446860243,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
