@@ -1,0 +1,31 @@
+{
+  "model": "Linear Regression",
+  "notebook": "linear_regression.ipynb",
+  "model_file": "models/linear_regression.joblib",
+  "best_params": {
+    "regressor__fit_intercept": true
+  },
+  "cv_rmse": 3.2575516111411695,
+  "fit_seconds": 0.18,
+  "mse": 19.2136663137965,
+  "rmse": 4.383339630213076,
+  "r2": 0.18225104455834118,
+  "mae": 2.3912023328640384,
+  "n_train": 8331,
+  "n_test": 2186,
+  "features": [
+    "glucose",
+    "glucose_prev",
+    "glucose_prev_15min",
+    "glucose_change",
+    "Basal",
+    "basal_known",
+    "hour",
+    "day_of_week",
+    "CarbSize",
+    "DeviceMode_0",
+    "DeviceMode_Unknown",
+    "DeviceMode_exercise",
+    "DeviceMode_sleep"
+  ]
+}
