@@ -6,7 +6,7 @@
 
 <img alt="Python" src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.7.2-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"> <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"> <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-bonus_model-189AB4?style=for-the-badge"> <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-GUI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white">
 
-<img alt="notebooks 13" src="https://img.shields.io/badge/notebooks-13-blue?style=flat-square"> <img alt="models 7" src="https://img.shields.io/badge/models-7-blue?style=flat-square"> <img alt="patients 25" src="https://img.shields.io/badge/patients-25-blue?style=flat-square"> <img alt="best R2 0.25" src="https://img.shields.io/badge/best_R2-0.25-orange?style=flat-square"> <img alt="test rows 2186" src="https://img.shields.io/badge/test_rows-2186-blue?style=flat-square"> <img alt="colab ready" src="https://img.shields.io/badge/Colab-ready-F9AB00?style=flat-square&logo=googlecolab&logoColor=white"> <img alt="status complete" src="https://img.shields.io/badge/status-complete-brightgreen?style=flat-square">
+<img alt="notebooks 12" src="https://img.shields.io/badge/notebooks-12-blue?style=flat-square"> <img alt="models 7" src="https://img.shields.io/badge/models-7-blue?style=flat-square"> <img alt="patients 25" src="https://img.shields.io/badge/patients-25-blue?style=flat-square"> <img alt="best R2 0.25" src="https://img.shields.io/badge/best_R2-0.25-orange?style=flat-square"> <img alt="test rows 2186" src="https://img.shields.io/badge/test_rows-2186-blue?style=flat-square"> <img alt="colab ready" src="https://img.shields.io/badge/Colab-ready-F9AB00?style=flat-square&logo=googlecolab&logoColor=white"> <img alt="status complete" src="https://img.shields.io/badge/status-complete-brightgreen?style=flat-square">
 
 **Machine Learning course project, 30 marks, team of 7**
 
@@ -110,23 +110,22 @@ Missing values are not filled with zero, because in this data a blank means some
 
 ## 🔧 Pipeline from raw files to a saved model
 
-Thirteen notebooks, one per phase and one per model. Each runs top to bottom and ends by writing the file the next one reads.
+Twelve notebooks, one per phase and one per model. Each runs top to bottom and ends by writing the file the next one reads.
 
 | Step | Notebook | What happens |
 |---|---|---|
-| 1 | `load_data.ipynb` | read the 25 subject CSVs and stack them into one table of 306,712 rows, adding `patient_id` from the file name |
-| 2 | `cleaning.ipynb` | parse the timestamps and sort per patient, merge the two glucose columns into one, drop exact duplicates and repeated events, merge events that share a timestamp, clear impossible `Basal` values above 25, then check what is still missing and why. 306,712 rows become 300,923 |
-| 3 | `eda.ipynb` | look at the dose distribution and its relation to glucose, carbs, patient and hour of day before choosing features |
-| 4 | `features.ipynb` | forward fill `Basal`, build the two glucose lags and the change, extract hour and day, one hot encode the pump mode, keep only the rows with a dose, split by patient, write `train.csv` and `test.csv` |
-| 5 | `knn.ipynb` | K nearest neighbours |
-| 6 | `svr.ipynb` | support vector regression, RBF kernel |
-| 7 | `decision_tree.ipynb` | a single regression tree |
-| 8 | `linear_regression.ipynb` | ordinary least squares, the baseline |
-| 9 | `ridge_lasso.ipynb` | both penalties searched, the better of the two kept |
-| 10 | `random_forest.ipynb` | a bagged forest of 200 trees |
-| 11 | `xgboost.ipynb` | gradient boosting, the bonus model beyond the required list |
-| 12 | `lime_shap.ipynb` | open the shipped model and explain its predictions |
-| 13 | `comparison.ipynb` | read every saved model and metrics file, compare them, and ship one |
+| 1 | `cleaning.ipynb` | read the 25 subject CSVs and stack them into one table of 306,712 rows, adding `patient_id` from the file name, then parse the timestamps and sort per patient, merge the two glucose columns into one, drop exact duplicates and repeated events, merge events that share a timestamp, clear impossible `Basal` values above 25, then check what is still missing and why. 306,712 rows become 300,923 |
+| 2 | `eda.ipynb` | look at the dose distribution and its relation to glucose, carbs, patient and hour of day before choosing features |
+| 3 | `features.ipynb` | forward fill `Basal`, build the two glucose lags and the change, extract hour and day, one hot encode the pump mode, keep only the rows with a dose, split by patient, write `train.csv` and `test.csv` |
+| 4 | `knn.ipynb` | K nearest neighbours |
+| 5 | `svr.ipynb` | support vector regression, RBF kernel |
+| 6 | `decision_tree.ipynb` | a single regression tree |
+| 7 | `linear_regression.ipynb` | ordinary least squares, the baseline |
+| 8 | `ridge_lasso.ipynb` | both penalties searched, the better of the two kept |
+| 9 | `random_forest.ipynb` | a bagged forest of 200 trees |
+| 10 | `xgboost.ipynb` | gradient boosting, the bonus model beyond the required list |
+| 11 | `lime_shap.ipynb` | open the shipped model and explain its predictions |
+| 12 | `comparison.ipynb` | read every saved model and metrics file, compare them, and ship one |
 
 Every one of the seven model notebooks follows the same four moves, which is what makes the comparison fair:
 
@@ -210,7 +209,6 @@ Insulin-Dosage-Estimation/
 │   ├── train.csv                 8,331 rows, made by features.ipynb
 │   └── test.csv                  2,186 rows, made by features.ipynb
 ├── notebooks/
-│   ├── load_data.ipynb
 │   ├── cleaning.ipynb
 │   ├── eda.ipynb
 │   ├── features.ipynb
@@ -232,11 +230,9 @@ Insulin-Dosage-Estimation/
 │   ├── app.py                    the Streamlit page
 │   ├── requirements.txt
 │   └── best_model.joblib         a copy, so the page works on its own
-├── docs/
-│   ├── report.pdf                the written report
-│   └── screenshots/              the figures used in it
-└── src/
-    └── helper code shared by the notebooks
+└── docs/
+    ├── report.pdf                the written report
+    └── screenshots/              the figures used in it
 ```
 
 The same list, with what each part is for:
@@ -251,7 +247,6 @@ The same list, with what each part is for:
 | `models/` | the saved Pipelines and the metrics each notebook wrote |
 | `gui/app.py` | a small page that takes the 13 inputs and shows the estimate |
 | `docs/` | the report and the screenshots that go with it |
-| `src/` | helper code, so a cell does not have to repeat it |
 
 Model binaries are gitignored on purpose, and the forest alone is about 20 MB. A fresh clone has no `.joblib` files, so run the model notebooks before opening the page or the comparison notebook. `comparison.ipynb` and `lime_shap.ipynb` also write `reports/model_comparison.csv` and the figures under `reports/figures/` the first time they run.
 
@@ -259,7 +254,7 @@ Model binaries are gitignored on purpose, and the forest alone is about 20 MB. A
 
 ## 🚀 How to run
 
-**The notebooks, on Google Colab.** Open the notebook from `notebooks/` in Colab and run all cells. Nothing has to be uploaded first: `load_data.ipynb` and `cleaning.ipynb` read the 25 CSVs from the repository's raw GitHub links, and every notebook after them uses `data/` when it exists and falls back to the same links on Colab. Run them in order, because each one writes the file the next one reads.
+**The notebooks, on Google Colab.** Open the notebook from `notebooks/` in Colab and run all cells. Nothing has to be uploaded first: `cleaning.ipynb` reads the 25 CSVs from the repository's raw GitHub links, and every notebook after it uses `data/` when it exists and falls back to the same links on Colab. Run them in order, because each one writes the file the next one reads.
 
 **The page, locally.** From the repository root:
 
@@ -270,11 +265,11 @@ streamlit run gui/app.py
 
 The page opens on the shipped model and lets you switch to any other Pipeline saved in `models/`, showing that model's stored RMSE and R² beside the choice. It takes the current glucose, the readings 5 and 15 minutes ago, the carbs for the meal, whether the pump reported a basal rate and what that rate was, the hour, the day and the pump mode, then prints the estimated dose in units and the values that went into it. `gui/requirements.txt` pins `scikit-learn==1.7.2`, because a Pipeline pickled by one version may not load under another.
 
-**The whole thing from nothing.** `load_data`, `cleaning`, `eda`, `features`, then the seven model notebooks in any order, then `comparison`, and `lime_shap` last if you want the explanations. `lime_shap.ipynb` is the only notebook that needs two extra packages, `pip install lime shap`.
+**The whole thing from nothing.** `cleaning`, `eda`, `features`, then the seven model notebooks in any order, then `comparison`, and `lime_shap` last if you want the explanations. `lime_shap.ipynb` is the only notebook that needs two extra packages, `pip install lime shap`.
 
 | Notebook | What it writes |
 |---|---|
-| `load_data`, `cleaning`, `eda`, `features` | `data/cleaned.csv`, `data/train.csv`, `data/test.csv` |
+| `cleaning`, `eda`, `features` | `data/cleaned.csv`, `data/train.csv`, `data/test.csv` |
 | `knn` | `models/knn.joblib` and its metrics json, search fitted in about 5 seconds |
 | `decision_tree` | the same, about 2 seconds |
 | `linear_regression` | the same, under a second |
@@ -330,4 +325,5 @@ If you use this data in a report or a paper, cite the dataset:
 
 The paper describing the dataset is in `data/manuscript/AZT1D_manuscript.pdf`.
 
-The code in `notebooks/`, `gui/` and `src/` was written for the Machine Learning course project, by a team of seven.
+The code in `notebooks/` and `gui/` was written for the Machine Learning course project, by a team of seven.
+
